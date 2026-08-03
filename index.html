@@ -10,6 +10,11 @@
     --txt:#e8edf7; --muted:#93a0bd; --accent:#4f7cff; --accent2:#7aa2ff;
     --green:#2ecc8f; --red:#ff5d6c; --amber:#ffb648; --chip:#243250;
   }
+  body.light{
+    --bg:#f4f6fb; --panel:#ffffff; --panel2:#eef2fa; --line:#d8e0ee;
+    --txt:#1a2233; --muted:#5a6b8c; --accent:#4f7cff; --accent2:#3a5fd0;
+    --green:#17a673; --red:#e23b4e; --amber:#c9820f; --chip:#e6ecfa;
+  }
   *{box-sizing:border-box}
   body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
   .wrap{max-width:1180px;margin:0 auto;padding:20px}
@@ -89,6 +94,7 @@
       <div><h1>Controle Financeiro</h1><div class="sub" id="subtitle">Resumo do mês</div></div>
     </div>
     <div class="period">
+      <button class="btn ghost sm" id="themeBtn" title="Alternar tema claro/escuro">☾ Escuro</button>
       <select id="mesSel"></select>
       <select id="anoSel"></select>
     </div>
@@ -609,6 +615,20 @@ document.getElementById('reloadBtn').onclick=async()=>{ if(!sb){ flash('Nuvem n�
 document.getElementById('logoutBtn').onclick=async()=>{ if(sb){ await sb.auth.signOut(); } location.reload(); };
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&sb&&!cloudSaving) loadFromCloud(false); });
 window.addEventListener('focus',()=>{ if(sb&&!cloudSaving) loadFromCloud(false); });
+
+/* ---------- Tema Claro/Escuro ---------- */
+function applyTheme(t){
+  document.body.classList.toggle('light', t==='light');
+  const b=document.getElementById('themeBtn');
+  if(b) b.textContent = t==='light' ? '☀ Claro' : '☾ Escuro';
+}
+let cfTheme = localStorage.getItem('cf_theme') || 'dark';
+applyTheme(cfTheme);
+document.getElementById('themeBtn').onclick=()=>{
+  cfTheme = (cfTheme==='light') ? 'dark' : 'light';
+  localStorage.setItem('cf_theme', cfTheme);
+  applyTheme(cfTheme);
+};
 
 initSelectors(); renderAll(); addParcInfo();
 bootCloud();
